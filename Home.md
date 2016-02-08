@@ -1,11 +1,11 @@
 Welcome to the jump wiki!
 
-#How to write ini configuration
+###How to write ini configuration
 
 The ini configuration for input is pretty simple.
 There are 3 types of sections and 3 types of methods that's all you need to know to start importing.
-###Types of sections
-+ Database configuration `[db]` and `type=db`
+#Types of sections
+## Database configuration `[db]` and `type=db`
     The db configuration is used to connect to database. Where in basic username, password, jdbc url, and and simple flag log_sql are used.
   + Note: if the key `log_sql=true` is set to true, it will dump the sql's to console and log file. In is recommended to set `false` for huge imports.
 
@@ -20,8 +20,8 @@ log_sql=true
 
 ```
 
-+ Import configuration `[any-name]` and `type=insert`
-  + There are 4 keys in this segment. They are `[type, table, fields, rows]`
+## Import configuration `[any-name]` and `type=insert`
+ + There are 4 keys in this segment. They are `[type, table, fields, rows]`
 ```ini
 [import-1]
 type=insert
@@ -29,15 +29,20 @@ table=employees
 fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), salary=fake(int)
 rows=50
 ```
-    + `type` key, this field distinguished and identifies the particular section. If `type` is set to `insert` then the section is used to generate sql statements. If `type` is set to `permissible-values` then the section basically defines the foreign key entires. If `type` is set to `db` then it simply stands for database configuration, as we have seen earlier in this document.
 
-    + `table` stands for table name to where the data has to be inserted.
+ + `type` key, this field distinguished and identifies the particular section. If `type` is set to `insert` then the section is used to generate sql statements. If `type` is set to `permissible-values` then the section basically defines the foreign key entires. If `type` is set to `db` then it simply stands for database configuration, as we have seen earlier in this document.
 
-    + `fields` It is list of comma separated field name and function names which gives configuration information on how to generate the columns.
+  + `table` stands for table name to where the data has to be inserted.
 
-    + `rows` simply stands on how many rows are required to be inserted into the database.
-+ Foreign key dependencies `[any-name]` and `type=permissible-values`
+  + `fields` It is list of comma separated field name and function names which gives configuration information on how to generate the columns.
 
+  + `rows` simply stands on how many rows are required to be inserted into the database. For importing huge number of rows (<10 million entries) please see the section below (#For importing records over 10 million records.)
+
+
+
+## Foreign key dependencies `[any-name]` and `type=permissible-values`
+ + This section has only two keys that needs to be taken care of `type=permissible-values` which marks the section as this section should be used to load foreign keys.
+ + `sql=select is as av from ....` which defines the way how to fetch the foreign key entries.
 
 
 #For importing records over 10 million records.
