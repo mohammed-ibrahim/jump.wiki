@@ -34,7 +34,20 @@ rows=50
 
   + `table` stands for table name to where the data has to be inserted.
 
-  + `fields` It is list of comma separated field name and function names which gives configuration information on how to generate the columns.
+  + `fields` It is list of comma separated field name and function names which gives configuration information on how to generate the columns. 
+
+```ini
+table=employees
+fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), salary=fake(int)
+```
+
+   You can see the above fields, they are actually comma separated `column_name` = `function`(`parameter`). The above configuration actually generates the sql like `insert into employees(name, dob, gender, slug, salary) values ( ... , ... , ... , ... , ) ....` and so on.
+
+   + `column_name` is simply as it sounds used for column name, in above example you can see that `name = fake(name)` here `name` is the column name in the table employees.
+
+   + `function` defines how to populate the values in the rows. Supported functions are
+    + `fake` this function generates a fake value based on the `parameter` passed to it. Supported parameters are `[name, name_title, int, long, float, double, first_name, last_name, month, year, date, current_date, time_stamp, zipcode, country, city, address, street_address, latitude, longitude, color, height, phone_number, email, gender, true_false, boolean, slug, website, url]`. Fake(name) generates a value like 'Mr Chris Shields', Fake(date) generates a value like '2015-12-21 10:42:33.534' .. and so on 
+
 
   + `rows` simply stands on how many rows are required to be inserted into the database. For importing huge number of rows (<10 million entries) please see the section below (#For importing records over 10 million records.)
 
