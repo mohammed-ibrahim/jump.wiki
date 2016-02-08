@@ -21,7 +21,21 @@ log_sql=true
 ```
 
 + Import configuration `[any-name]` and `type=insert`
-Note: There are 4 keys in this segment. They are `[type, table, fields, rows]`
+  + There are 4 keys in this segment. They are `[type, table, fields, rows]`
+```ini
+[import-1]
+type=insert
+table=employees
+fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), salary=fake(int)
+rows=50
+```
+    + `type` key, this field distinguished and identifies the particular section. If `type` is set to `insert` then the section is used to generate sql statements. If `type` is set to `permissible-values` then the section basically defines the foreign key entires. If `type` is set to `db` then it simply stands for database configuration, as we have seen earlier in this document.
+
+    + `table` stands for table name to where the data has to be inserted.
+
+    + `fields` It is list of comma separated field name and function names which gives configuration information on how to generate the columns.
+
+    + `rows` simply stands on how many rows are required to be inserted into the database.
 + Foreign key dependencies `[any-name]` and `type=permissible-values`
 
 
