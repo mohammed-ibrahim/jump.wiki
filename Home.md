@@ -50,7 +50,7 @@ fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), sa
     + `static` this function takes the `parameter` and substitutes it into each row for the particular column. E.g. `static('M')` puts the value 'M' in each the row.
     + `section` this function takes the values from the section of the type `permissible-values`. E.g. `section(employee-ids)` now this row will contain the values that are fetched by the sql given in the section `employee-ids` of the configuration.
 
- + `rows` simply stands on how many rows are required to be inserted into the database. For importing huge number of rows (<10 million entries) please see the section below (#For importing records over 10 million records.)
++ `rows` simply stands on how many rows are required to be inserted into the database. For importing huge number of rows (<10 million entries) please see the section below (#For importing records over 10 million records.)
 
 
 
