@@ -48,7 +48,7 @@ fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), sa
    + `function` defines how to populate the values in the rows. Supported functions are
     + `fake` this function generates a fake value based on the `parameter` passed to it. Supported parameters are `[name, name_title, int, long, float, double, first_name, last_name, month, year, date, current_date, time_stamp, zipcode, country, city, address, street_address, latitude, longitude, color, height, phone_number, email, gender, true_false, boolean, slug, website, url]`. Fake(name) generates a value like 'Mr Chris Shields', Fake(date) generates a value like '2015-12-21 10:42:33.534' .. and so on 
     + `static` this function takes the `parameter` and substitutes it into each row for the particular column. E.g. `static('M')` puts the value 'M' in each the row.
-    + `section' this function takes the values from the section of the type `permissible-values`. E.g. `section(employee-ids)` now this row will contain the values that are fetched by the sql given in the section `employee-ids` of the configuration.
+    + `section` this function takes the values from the section of the type `permissible-values`. E.g. `section(employee-ids)` now this row will contain the values that are fetched by the sql given in the section `employee-ids` of the configuration.
 
  + `rows` simply stands on how many rows are required to be inserted into the database. For importing huge number of rows (<10 million entries) please see the section below (#For importing records over 10 million records.)
 
