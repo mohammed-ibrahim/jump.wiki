@@ -1,11 +1,11 @@
 Welcome to the jump wiki!
 
-###How to write ini configuration
+### How to write ini configuration
 
 The ini configuration for input is pretty simple.
 There are 3 types of sections and 3 types of methods that's all you need to know to start importing.
-#Types of sections
-## Database configuration `[db]` and `type=db`
+### Types of sections
+### Database configuration `[db]` and `type=db`
     The db configuration is used to connect to database. Where in basic username, password, jdbc url, and and simple flag log_sql are used.
   + Note: if the key `log_sql=true` is set to true, it will dump the sql's to console and log file. In is recommended to set `false` for huge imports.
 
@@ -20,7 +20,7 @@ log_sql=true
 
 ```
 
-## Import configuration `[any-name]` and `type=insert`
+### Import configuration `[any-name]` and `type=insert`
  + There are 4 keys in this segment. They are `[type, table, fields, rows]`
 ```ini
 [import-1]
@@ -40,9 +40,9 @@ rows=50
 
 
 
-## Foreign key dependencies `[any-name]` and `type=permissible-values`
+### Foreign key dependencies `[any-name]` and `type=permissible-values`
  + This section has only two keys that needs to be taken care of `type=permissible-values` which marks the section as this section should be used to load foreign keys.
  + `sql=select is as av from ....` which defines the way how to fetch the foreign key entries.
 
 
-#For importing records over 10 million records.
+### For importing records over 10 million records.
