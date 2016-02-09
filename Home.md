@@ -1,4 +1,5 @@
 Welcome to the jump wiki!
+(Note: Part of this document is yet to be completed, please send your feedback to emmi.in@hotmail.com, thanks for your patience :))
 
 ### How to write ini configuration
 
@@ -60,3 +61,4 @@ fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), sa
 
 
 ### For importing records over 10 million records.
+Note: This part of document is yet to be completed! Thanks for your patience.
