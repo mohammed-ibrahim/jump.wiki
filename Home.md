@@ -27,7 +27,7 @@ log_sql=true
 [import-1]
 type=insert
 table=employees
-fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), salary=fake(int)
+fields= name=fake(name), dob=fake(date), gender=one_of(M, F), slug=fake(slug), salary=random_between(100, 200)
 rows=50
 ```
 
@@ -38,17 +38,19 @@ rows=50
   + `fields` It is list of comma separated field name and function names which gives configuration information on how to generate the columns. 
 
 ```ini
-table=employees
-fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), salary=fake(int)
+fields= name=fake(name), dob=fake(date), gender=one_of(M, F), slug=fake(slug), salary=random_between(100, 200)
 ```
 
-   You can see the above fields, they are actually comma separated `column_name` = `function`(`parameter`). The above configuration actually generates the sql like `insert into employees(name, dob, gender, slug, salary) values ( ... , ... , ... , ... , ) ....` and so on.
+   You can see the above fields, they are actually comma separated `column_name` = `function`(`parameter`, `..`). The above configuration actually generates the sql like `insert into employees(name, dob, gender, slug, salary) values ( ... , ... , ... , ... , ) ....` and so on.
 
    + `column_name` is simply as it sounds used for column name, in above example you can see that `name = fake(name)` here `name` is the column name in the table employees.
 
    + `function` defines how to populate the values in the rows. Supported functions are
     + `fake` this function generates a fake value based on the `parameter` passed to it. Supported parameters are `[name, name_title, int, long, float, double, first_name, last_name, month, year, date, current_date, time_stamp, zipcode, country, city, address, street_address, latitude, longitude, color, height, phone_number, email, gender, true_false, boolean, slug, website, url]`. Fake(name) generates a value like 'Mr Chris Shields', Fake(date) generates a value like '2015-12-21 10:42:33.534' .. and so on 
-    + `static` this function takes the `parameter` and substitutes it into each row for the particular column. E.g. `static('M')` puts the value 'M' in each the row.
-    + `section` this function takes the values from the section of the type `permissible-values`. E.g. `section(employee-ids)` now this row will contain the values that are fetched by the sql given in the section `employee-ids` of the configuration.
+    + `one_of` this function takes list of parameters as input and substitutes randomly values into each row for the particular column. E.g. `one_of(M, F)` puts the value M or F randomly in each the row.
+    + `sql` This function takes the sql-string as input, the sql is executed and the first row of the result is fetched and inserted serially into the current table.
+    + `between` This function takes two integers as input, generates a sequence between two numbers and substitutes it into the column serially.
+    + `random_between` This function takes two integers as input, generates a sequence between two numbers and substitutes it into the column randomly.
 
-+ `rows` simply stands on how many rows are required to be inserted into the database. For importing huge number of rows (<10 million entries) please see the section below (#For importing records over 10 million records.)
+
++ `rows` simply stands on how many rows are required to be inserted into the database.
