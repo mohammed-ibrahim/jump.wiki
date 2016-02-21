@@ -52,13 +52,3 @@ fields= name=fake(name), dob=fake(date), gender=static('M'), slug=fake(slug), sa
     + `section` this function takes the values from the section of the type `permissible-values`. E.g. `section(employee-ids)` now this row will contain the values that are fetched by the sql given in the section `employee-ids` of the configuration.
 
 + `rows` simply stands on how many rows are required to be inserted into the database. For importing huge number of rows (<10 million entries) please see the section below (#For importing records over 10 million records.)
-
-
-
-### Foreign key dependencies `[any-name]` and `type=permissible-values`
- + This section has only two keys that needs to be taken care of `type=permissible-values` which marks the section as this section should be used to load foreign keys.
- + `sql=select is as av from ....` which defines the way how to fetch the foreign key entries.
-
-
-### For importing records over 10 million records.
-Note: This part of document is yet to be completed! Thanks for your patience.
