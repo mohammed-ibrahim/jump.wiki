@@ -44,7 +44,7 @@ param can be one of the following
 [import-1]
 type        =   insert
 table       =   employees
-fields      =   name=fake(name), salary=fake(int), street_address = fake(address), email_id = fake(email)
+fields      =   name=fake(name), street_address = fake(address), email_id = fake(email), salary=fake(int)
 rows        =   100
 ```
 
@@ -52,7 +52,7 @@ rows        =   100
 ```sql
 select id,name, website from practices limit 10;
 +----+------------------------------+-------------------------------------------------------------+------------------------------------+----------------+
-| id | name                         | street_address                                              | primary_email_address              | published      |
+| id | name                         | street_address                                              | primary_email_address              | salary         |
 +----+------------------------------+-------------------------------------------------------------+------------------------------------+----------------+
 | 1  | Dr. Elzie Dibbert I          | 78900 Harman IslandsKenjishire, OK 15718                    | winona.bergnaum@robel.com          |            423 |
 | 2  | Grove Ebert                  | 282 Ivory UnionsTurcottefurt, SD 20819-9289                 | ah.marquardt@ondricka.com          |          42354 |
