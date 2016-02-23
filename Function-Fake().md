@@ -52,7 +52,7 @@ rows        =   100
 ```sql
 select id,name, website from practices limit 10;
 +----+------------------------------+-------------------------------------------------------------+------------------------------------+----------------+
-| id | name                         | street_address                                              | primary_email_address              | salary         |
+| id | name                         | street_address                                              | email_id                           | salary         |
 +----+------------------------------+-------------------------------------------------------------+------------------------------------+----------------+
 | 1  | Dr. Elzie Dibbert I          | 78900 Harman IslandsKenjishire, OK 15718                    | winona.bergnaum@robel.com          |            423 |
 | 2  | Grove Ebert                  | 282 Ivory UnionsTurcottefurt, SD 20819-9289                 | ah.marquardt@ondricka.com          |          42354 |
