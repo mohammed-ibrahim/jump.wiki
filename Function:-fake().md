@@ -45,7 +45,7 @@ fields      =   name=fake(name), street_address = fake(address), email_id = fake
 rows        =   100
 ```
 
-## Output
+## Table contents after execution
 ```sql
 select id,name,street_address,email_id,salary from employees limit 10;
 +----+------------------------------+-------------------------------------------------------------+------------------------------------+----------------+
