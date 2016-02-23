@@ -36,7 +36,7 @@ param can be one of the following
 + website
 + url
 
-#### Usage
+## Usage
 ```ini
 [import-1]
 type        =   insert
@@ -45,7 +45,7 @@ fields      =   name=fake(name), street_address = fake(address), email_id = fake
 rows        =   100
 ```
 
-#### Output
+## Output
 ```sql
 select id,name,street_address,email_id,salary from employees limit 10;
 +----+------------------------------+-------------------------------------------------------------+------------------------------------+----------------+
