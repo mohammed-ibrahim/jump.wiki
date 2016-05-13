@@ -1,26 +1,33 @@
 Welcome to the jump wiki!
 (Note: Part of this document is yet to be completed, please send your feedback to emmi.in@hotmail.com, thanks for your patience :))
 
-### How to write ini configuration
+### How to write jump script?
 
-The ini configuration for input is pretty simple.
-There are 3 types of sections and 3 types of methods that's all you need to know to start importing.
-### Types of sections
-### Database configuration `[db]` and `type=db`
-    The db configuration is used to connect to database. Where in basic username, password, jdbc url, and and simple flag log_sql are used.
-  + Note: if the key `log_sql=true` is set to true, it will dump the sql's to console and log file. In is recommended to set `false` for huge imports.
+The jump script is pretty simple.
+There are two types of operations
 
-```ini
-[db]
-type=db
-user=root
-password=
-driver=com.mysql.jdbc.Driver
-url=jdbc:mysql://localhost/temp
-log_sql=true
+# Insert operation
+
+### Syntax
+```sql
+insert(<table_name>, <num_rows>) {
+    field_name_1 = function_name(params, ...),
+    field_name_2 = function_name(params, ...)
+}
 
 ```
 
+# Sql operation
+
+### Syntax
+```sql
+sql() {
+    "sql_1", 
+    "sql_2",...
+}
+```
+
+### Types of sections
 ### Import configuration `[any-name]` and `type=insert`
  + There are 4 keys in this segment. They are `[type, table, fields, rows]`
 ```ini
@@ -51,6 +58,3 @@ fields= name=fake(name), dob=fake(date), gender=one_of(M, F), slug=fake(slug), s
     + `sql` This function takes the sql-string as input, the sql is executed and the first row of the result is fetched and inserted serially into the current table.
     + `between` This function takes two integers as input, generates a sequence between two numbers and substitutes it into the column serially.
     + `random_between` This function takes two integers as input, generates a sequence between two numbers and substitutes it into the column randomly.
-
-
-+ `rows` simply stands on how many rows are required to be inserted into the database.
