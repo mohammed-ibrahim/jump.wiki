@@ -3,6 +3,48 @@ Welcome to the jump wiki!
 
 ### How to write jump script?
 
+#### Demo
+Login to mysql shell and type the below commands
+
+##### 1 Create a sample database
+```sql
+create database jump_tutorial;
+```
+
+##### 2 Switch to the newly created database
+```sql
+use jump_tutorial;
+```
+
+##### 3 Create sample table
+```sql
+create table sample_table (
+    field_1  int not null,       # one_of(1 ,2, 3, 4, 5) example
+    field_2  int not null,       # static(66) example
+    field_3  int not null,       # serial(1, 2, 3, 4, 5, 6, 7) example
+    field_4  int not null,       # between(100, 200) example
+    field_5  int not null,       # random_between(2000, 3000) example
+    field_6  text not null,      # now() example
+    field_7  text not null,      # fake(name) example
+    field_8  text not null,      # fake(int) example
+    field_9  text not null,      # fake(month) example
+    field_10 text not null,      # fake(date) example
+    field_11 text not null,      # fake(year) example
+    field_12 text not null,      # fake(address) example
+    field_13 text not null,      # fake(zipcode) example
+    field_14 text not null,      # fake(country) example
+    field_15 text not null,      # fake(city) example
+    field_16 text not null,      # fake(street_address) example
+    field_17 text not null,      # fake(latitude) example
+    field_18 text not null,      # fake(longitude) example
+    field_19 text not null,      # fake(color) example
+    field_20 text not null,      # fake(phone_number) example
+    field_21 text not null,      # fake(email) example
+    field_22 text not null,      # fake(gender) example
+    field_23 text not null,      # fake(website) example
+    field_24 text not null       # fake(url) example
+)
+```
 The jump script is pretty simple.
 There are two types of operations
 
