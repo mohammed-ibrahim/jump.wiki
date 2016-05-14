@@ -1,4 +1,7 @@
 
+### One to many example.
+
+Below snipped demonstrate's how foreign key's can be fetched from the function `from_sql`. First both the tables are created, data is populated into `users` table first and then data in populated in `user_addresses` table.
 
 ```sql
 sql() {
