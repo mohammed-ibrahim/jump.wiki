@@ -44,7 +44,7 @@ create table sample_table (
 )
 ```
 
-#### 4 Open the file vi env.sh and copy the following contents into the file.
+#### 4 Create a new file `env.sh` and copy the following contents into the file.
 ```bash
 vi env.sh
 ```
