@@ -3,20 +3,20 @@ Welcome to the jump wiki!
 
 ### How to write jump script?
 
-#### Demo
+### Demo
 Login to mysql shell and type the below commands
 
-##### 1 Create a sample database
+#### 1 Create a sample database
 ```sql
 create database jump_tutorial;
 ```
 
-##### 2 Switch to the newly created database
+#### 2 Switch to the newly created database
 ```sql
 use jump_tutorial;
 ```
 
-##### 3 Create sample table
+#### 3 Create sample table
 ```sql
 create table sample_table (
     field_1  int not null,       # one_of(1 ,2, 3, 4, 5) example
@@ -45,6 +45,57 @@ create table sample_table (
     field_24 text not null       # fake(url) example
 )
 ```
+
+#### 4 Open the file vi env.sh and copy the following contents into the file.
+```bash
+vi env.sh
+```
+
+```bash
+export JU_DB_USER="root"
+export JU_DB_USER_PASS=""
+export JU_DB_DRIVER="com.mysql.jdbc.Driver"
+export JU_DB_URL="jdbc:mysql://localhost/jump_tutorial"
+export JU_LOG_SQL="false"
+export JU_DEBUG="false"
+```
+
+#### 5 Open the file jump_tutorial.ju and copy the following contents to the file.
+```bash
+vi jump_tutorial.ju
+```
+
+```sql
+insert(sample_table, 30) {
+    field_1  = one_of(1 ,2, 3, 4, 5),
+    field_2  = static(66),
+    field_3  = serial(1, 2, 3, 4, 5, 6, 7),
+    field_4  = between(100, 200),
+    field_5  = random_between(2000, 3000),
+    field_6  = now(),
+    field_7  = fake(name),
+    field_8  = fake(int),
+    field_9  = fake(month),
+    field_10 = fake(date),
+    field_11 = fake(year),
+    field_12 = fake(address),
+    field_13 = fake(zipcode),
+    field_14 = fake(country),
+    field_15 = fake(city),
+    field_16 = fake(street_address),
+    field_17 = fake(latitude),
+    field_18 = fake(longitude),
+    field_19 = fake(color),
+    field_20 = fake(phone_number),
+    field_21 = fake(email),
+    field_22 = fake(gender),
+    field_23 = fake(website),
+    field_24 = fake(url)
+}
+```
+
+
+
 The jump script is pretty simple.
 There are two types of operations
 
