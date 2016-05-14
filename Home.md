@@ -1,8 +1,6 @@
 Welcome to the jump wiki!
 (Note: Part of this document is yet to be completed, please send your feedback to emmi.in@hotmail.com, thanks for your patience :))
 
-### How to write jump script?
-
 ### Demo
 Login to mysql shell and type the below commands
 
