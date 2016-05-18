@@ -84,7 +84,7 @@ insert(sample_table, 30) {
 
 #### 6 Finally run the below commands
 
-Note: Ensure all the 3 files (jump_tutorial.ju, jump-1.0.jar, env.sh) are in the same folder
+Note: Ensure both the files (jump_tutorial.ju, jump-1.0.jar) are in the same folder
 
 ```sh
 java -jar jump-1.0.jar --file jump_tutorial.ju --database <database_name> --username <user_name> --password <password>
