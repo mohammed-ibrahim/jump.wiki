@@ -44,21 +44,8 @@ create table sample_table (
 )
 ```
 
-#### 4 Create a new file `env.sh` and copy the following contents into the file.
-```bash
-vi env.sh
-```
 
-```bash
-export JU_DB_USER="root"
-export JU_DB_USER_PASS=""
-export JU_DB_DRIVER="com.mysql.jdbc.Driver"
-export JU_DB_URL="jdbc:mysql://localhost/jump_tutorial"
-export JU_LOG_SQL="false"
-export JU_DEBUG="false"
-```
-
-#### 5 Open the file jump_tutorial.ju and copy the following contents to the file.
+#### 4 Open the file jump_tutorial.ju and copy the following contents to the file.
 ```bash
 vi jump_tutorial.ju
 ```
@@ -92,19 +79,18 @@ insert(sample_table, 30) {
 }
 ```
 
-#### 6 Download the jar file from [link] (https://github.com/mohammed-ibrahim/jump/blob/master/jump-1.0.jar?raw=true)
+#### 5 Download the jar file from [link] (https://github.com/mohammed-ibrahim/jump/blob/master/jump-1.0.jar?raw=true)
 
 
-#### 7 Finally run the below commands
+#### 6 Finally run the below commands
 
 Note: Ensure all the 3 files (jump_tutorial.ju, jump-1.0.jar, env.sh) are in the same folder
 
 ```sh
-source env.sh
-java -jar jump-1.0.jar jump_tutorial.ju
+java -jar jump-1.0.jar --file jump_tutorial.ju --database <database_name> --username <user_name> --password <password>
 ```
 
-#### 8 Log in to mysql shell and run the query, you'll find that data has been populated.
+#### 7 Log in to mysql shell and run the query, you'll find that data has been populated.
 
 ```sh
 mysql 
